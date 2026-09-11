@@ -1,0 +1,23 @@
+schema: 1
+name: local-image
+description: Generate and edit photorealistic images locally with FLUX.2 klein 4B on your own GPU. No API, no network.
+homepage: https://github.com/BogdanStamenovic/local-image
+tags: [image, flux, comfyui, gpu, local, skill, claude]
+
+# install.py sets up the heavy server half (ComfyUI + GGUF loader node + CUDA venv + ~12 GB
+# of public weights) and writes ~/.config/local-image/config.json. It is non-interactive and
+# takes env/flags/defaults, so it is safe under ownbox's no-terminal setup run. On a tight
+# root disk, run install.py --models-dir /big/disk by hand first, or set LOCAL_IMAGE_MODELS_DIR.
+install:
+  platforms: [linux]
+  setup:
+    linux: [python3 install.py]
+  update:
+    linux: [python3 install.py --skip-weights]
+  remove:
+    linux: [python3 uninstall.py --yes]
+
+# The light client is both a command (local-image gen ...) and the skill Claude Code loads.
+command:
+  linux: skills/local-image/imagegen.py
+skill: skills/local-image
