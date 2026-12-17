@@ -21,3 +21,7 @@ install:
 command:
   linux: skills/local-image/imagegen.py
 skill: skills/local-image
+
+dependencies:
+  - python
+  - uv
